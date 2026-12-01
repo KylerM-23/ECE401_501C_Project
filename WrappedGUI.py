@@ -50,12 +50,15 @@ if __name__ == "__main__":
             """
     
     users = execute_query(cursor, query, print_query = False)
-    
-    result = input("Press Enter for a random user, or type in a specific ID ")
-    if (result != ""):
-        u_id = int(result)
-    else:
-        user_id = random.choice(users)
-        u_id = user_id[0]
 
-    display_wrapped(cursor, u_id, len(users))
+    while(True):
+        result = input("Press Enter for a random user, or type in a specific ID (press q to quit): ")
+        if (result == "q"):
+            break
+        elif (result != ""):
+            u_id = int(result)
+        else:
+            user_id = random.choice(users)
+            u_id = user_id[0]
+            
+        display_wrapped(cursor, u_id, len(users))
