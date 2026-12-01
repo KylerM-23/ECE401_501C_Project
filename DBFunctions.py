@@ -1,5 +1,6 @@
 import sqlite3
 import random
+import string
 from WrappedQueries import build_wrapped_json
 
 def execute_query(cursor, query, print_query = False):
@@ -58,22 +59,9 @@ def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
 
 def stream_song(cursor, track_name, user_id):
     # Check by track_name if track exists in tracks table; if so, find the track_id, and add it to user's listen table
-    cursor.execute(
-        """
-        SELECT track_id
-        FROM tracks
-        WHERE track_name = ?;
-        """,
-        (track_name,),
-    )
-
-    track = cursor.fetchone()
-
-    if track is None:
-        print("Track not found")
+    track_id = find_track_ID(cursor, track_name)
+    if track_id is None:
         return
-    
-    track_id = track[0]
 
     print(f"Streaming track: {track_name}")
 
@@ -118,7 +106,7 @@ def stream_song(cursor, track_name, user_id):
         (int(user_id), json_str)
     )
         
-def upload_song(cursor, artist_id, album_name, track_name, duration_ms, explicit, track_genre):
+def upload_song(cursor, artist_id, artist_name, album_name, track_name, duration_ms, explicit, track_genre):
     # Check if user's role is 1 (artist) or 2 (admin); if 0 (listener), access denied
     cursor.execute(
         """
@@ -137,12 +125,13 @@ def upload_song(cursor, artist_id, album_name, track_name, duration_ms, explicit
     submission_id = random.randint(100000, 999999)
     cursor.execute(
         """
-        INSERT INTO artist_submission (submission_id, artist_id, album_name, track_name, duration_ms, explicit, track_genre)
-        VALUES (?, ?, ?, ?, ?, ?, ?);
+        INSERT INTO artist_submission (submission_id, artist_id, artist_name, album_name, track_name, duration_ms, explicit, track_genre)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
         """,
         (
             submission_id,
             artist_id,
+            artist_name,
             album_name,
             track_name,
             duration_ms,
@@ -150,3 +139,96 @@ def upload_song(cursor, artist_id, album_name, track_name, duration_ms, explicit
             track_genre,
         ),
     )
+
+    print(f"Song submission successful with submission ID: {submission_id}")
+
+def generate_unique_track_id(cursor, length=22):
+    """
+    Generate a unique random track_id with mix of uppercase, lowercase, and digits.
+    Ensures the generated ID is not already present in the tracks table.
+    
+    Args:
+        cursor: Database cursor
+        length: Length of track_id (default: 22)
+    
+    Returns:
+        str: A unique track_id
+    """
+    characters = string.ascii_letters + string.digits
+    
+    while True:
+        # Generate random ID with specified length
+        track_id = ''.join(random.choice(characters) for _ in range(length))
+        
+        # Check if ID already exists in tracks table
+        cursor.execute(
+            """
+            SELECT 1
+            FROM tracks
+            WHERE track_id = ?
+            LIMIT 1;
+            """,
+            (track_id,)
+        )
+        
+        # If ID doesn't exist, return it
+        if cursor.fetchone() is None:
+            return track_id
+
+def approve_upload(cursor):
+    # Check if artist_submission table has an entry; if so, create a track_id and approve the submission by updating the tracks, track_genre, and track_artist tables
+    cursor.execute(
+        """
+        SELECT submission_id, artist_id, artist_name, album_name, track_name, duration_ms, explicit, track_genre
+        FROM artist_submission
+        LIMIT 1;
+        """
+    )
+
+    submission = cursor.fetchone()
+    if submission is None:
+        print("No submissions to approve")
+        return
+
+    # Create a new unique track_id for the approved submission
+    track_id = generate_unique_track_id(cursor)
+
+    submission_id, artist_id, artist_name, album_name, track_name, duration_ms, explicit, track_genre = submission
+
+    # Insert into tracks table with the generated track_id
+    cursor.execute(
+        """
+        INSERT INTO tracks (track_id, track_name, album_name, duration_ms, explicit)
+        VALUES (?, ?, ?, ?, ?);
+        """,
+        (track_id, track_name, album_name, duration_ms, explicit)
+    )
+
+    # Insert into track_genre table
+    cursor.execute(
+        """
+        INSERT INTO track_genre (track_id, track_genre)
+        VALUES (?, ?);
+        """,
+        (track_id, track_genre)
+    )
+
+    # Insert into track_artist table
+    cursor.execute(
+        """
+        INSERT INTO track_artist (track_id, artist)
+        VALUES (?, ?);
+        """,
+        (track_id, artist_name)
+    )
+
+    # Delete the approved submission from artist_submission table
+    cursor.execute(
+        """
+        DELETE FROM artist_submission
+        WHERE submission_id = ?;
+        """,
+        (submission_id,)
+    )
+
+    print(f"Approved submission ID: {submission_id}")
