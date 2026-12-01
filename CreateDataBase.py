@@ -145,6 +145,7 @@ def create_tables(cursor):
         CREATE TABLE artist_submission (
             submission_id    INTEGER NOT NULL,
             artist_id 		 TEXT NOT NULL,
+            artist_name      TEXT NOT NULL,
             
             album_name  	TEXT NOT NULL,
             track_name  	TEXT NOT NULL,
