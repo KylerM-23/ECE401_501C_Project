@@ -1,5 +1,6 @@
 import sqlite3
 import random
+from WrappedQueries import build_wrapped_json
 
 def execute_query(cursor, query, print_query = False):
     if print_query:
@@ -74,6 +75,8 @@ def stream_song(cursor, track_name, user_id):
     
     track_id = track[0]
 
+    print(f"Streaming track: {track_name}")
+
     # Check if user has already listened to this track; if so, update listen_count by 1
     cursor.execute(
         """
@@ -95,15 +98,24 @@ def stream_song(cursor, track_name, user_id):
             """,
             (user_id, track_id),
         )
-        return
-
-    # Else, insert a new listen record with listen_count set to 1
+    else:
+        # Insert a new listen record with listen_count set to 1
+        cursor.execute(
+            """
+            INSERT INTO listen (user_id, track_id, listen_count)
+            VALUES (?, ?, 1);
+            """,
+            (user_id, track_id),
+        )
+    
+    # Regenerate wrapped data for the user
+    json_str = build_wrapped_json(cursor, int(user_id))
     cursor.execute(
         """
-        INSERT INTO listen (user_id, track_id, listen_count)
-        VALUES (?, ?, 1);
+        INSERT OR REPLACE INTO user_wrap (ID, json_wrap)
+        VALUES (?, ?)
         """,
-        (user_id, track_id),
+        (int(user_id), json_str)
     )
         
 def upload_song(cursor, artist_id, album_name, track_name, duration_ms, explicit, track_genre):
