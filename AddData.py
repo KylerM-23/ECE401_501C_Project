@@ -4,21 +4,18 @@ import random
 import pandas as pd
 
 def addUser(cursor, uName, uID = None, u_Start = 100000, u_End = 999999):
-    if uID == None:	#Programmer has overriden the ID generation
-        ID = random.randint(u_Start, u_End)
+    if uID is None:
+        while True:
+            ID = random.randint(u_Start, u_End)
+            cursor.execute("SELECT 1 FROM users WHERE ID = ?", (ID,))
+            if cursor.fetchone() is None:
+                break
     else:
         ID = uID
-    
-    query = f"""
-            SELECT ID
-            FROM users
-            WHERE ID = {ID}
-            """
-    
-    user_list = execute_query(cursor, query, print_query = False)
-    
-    if len(user_list) != 0: #don't add new user if it's there
-        return ID
+
+        cursor.execute("SELECT 1 FROM users WHERE ID = ?", (ID,))
+        if cursor.fetchone() is not None:
+            return ID
         
     query = f"""
         INSERT INTO users (ID, name)
