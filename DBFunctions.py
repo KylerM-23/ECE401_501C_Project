@@ -1,6 +1,7 @@
 import sqlite3
+import random
 
-def exeute_query(cursor, query, print_query = False):
+def execute_query(cursor, query, print_query = False):
     if print_query:
         print(query)
     
@@ -17,7 +18,7 @@ def get_artists(cursor):
             SELECT DISTINCT artist
             FROM track_artist"""
     
-    return exeute_query(cursor, query)
+    return execute_query(cursor, query)
 
 def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
     
@@ -41,7 +42,7 @@ def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
             SELECT DISTINCT track_id
             FROM tracks """ + predicate + ";"
         
-    tracks = exeute_query(cursor, query)
+    tracks = execute_query(cursor, query)
     
     if (len(tracks) > 0):
         if (len(tracks) > 1):
@@ -54,4 +55,35 @@ def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
         print(query)
         return None
         
-    
+def upload_music(cursor, artist_id, album_name, track_name, duration_ms, explicit, track_genre):
+    # Check if user's role is 1 (artist) or 2 (admin); if 0 (listener), access denied
+    cursor.execute(
+        """
+        SELECT 1
+        FROM user_roles
+        WHERE user_id = ? AND role_id IN (1, 2)
+        LIMIT 1;
+        """,
+        (artist_id,),
+    )
+
+    if cursor.fetchone() is None:
+        print("ACCESS DENIED; user does not have permission to perform task")
+        return
+
+    submission_id = random.randint(100000, 999999)
+    cursor.execute(
+        """
+        INSERT INTO artist_submission (submission_id, artist_id, album_name, track_name, duration_ms, explicit, track_genre)
+        VALUES (?, ?, ?, ?, ?, ?, ?);
+        """,
+        (
+            submission_id,
+            artist_id,
+            album_name,
+            track_name,
+            duration_ms,
+            explicit,
+            track_genre,
+        ),
+    )

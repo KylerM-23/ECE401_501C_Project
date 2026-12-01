@@ -15,7 +15,7 @@ def addUser(cursor, uName, uID = None, u_Start = 100000, u_End = 999999):
             WHERE ID = {ID}
             """
     
-    user_list = exeute_query(cursor, query, print_query = False)
+    user_list = execute_query(cursor, query, print_query = False)
     
     if len(user_list) != 0: #don't add new user if it's there
         return ID
@@ -41,7 +41,7 @@ def addListen(cursor, tID, uID, listensNum, fav):
                 VALUES 	('{tID}', {uID}, {listensNum}, {fav});
             """
     
-    return exeute_query(cursor, query)
+    return execute_query(cursor, query)
 
 def create_artist_accounts(cursor):
     all_artists = get_artists(cursor)
