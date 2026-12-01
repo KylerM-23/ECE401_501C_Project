@@ -54,7 +54,6 @@ def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
         return tracks[0][0]
     else:
         print("No tracks found")
-        print(query)
         return None
 
 def stream_song(cursor, track_name, user_id):
@@ -140,7 +139,8 @@ def upload_song(cursor, artist_id, artist_name, album_name, track_name, duration
         ),
     )
 
-    print(f"Song submission successful with submission ID: {submission_id}")
+    print(f"Song submitted with submission ID: {submission_id}")
+    print("Waiting to be approved by admin")
 
 def generate_unique_track_id(cursor, length=22):
     """
