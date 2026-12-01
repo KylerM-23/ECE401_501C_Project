@@ -232,3 +232,48 @@ def approve_upload(cursor):
     )
 
     print(f"Approved submission ID: {submission_id}")
+
+def delete_song(cursor):
+    track_name = input("Enter the track name to delete: ")
+    track_id = find_track_ID(cursor, track_name)
+    if track_id is None:
+        return
+
+    # Delete from track_artist table
+    cursor.execute(
+        """
+        DELETE FROM track_artist
+        WHERE track_id = ?;
+        """,
+        (track_id,)
+    )
+
+    # Delete from track_genre table
+    cursor.execute(
+        """
+        DELETE FROM track_genre
+        WHERE track_id = ?;
+        """,
+        (track_id,)
+    )
+
+    # Delete from track_attributes table
+    cursor.execute(
+        """
+        DELETE FROM track_attributes
+        WHERE track_id = ?;
+        """,
+        (track_id,)
+    )
+
+    # Delete from tracks table
+    cursor.execute(
+        """
+        DELETE FROM tracks
+        WHERE track_id = ?;
+        """,
+        (track_id,)
+    )
+
+    print(f"Deleted track: {track_name}")
+    
