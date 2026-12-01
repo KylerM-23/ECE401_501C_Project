@@ -39,10 +39,10 @@ if __name__ == "__main__":
         Data.addRoles(cursor, "Artist", rID = 1)
         Data.addRoles(cursor, "Admin", rID = 2)
     
-        Data.addPermissions(cursor, "Stream music", pID = 0)
-        Data.addPermissions(cursor, "Upload music", pID = 1)
+        Data.addPermissions(cursor, "Stream song", pID = 0)
+        Data.addPermissions(cursor, "Upload song", pID = 1)
         Data.addPermissions(cursor, "Approve upload", pID = 2)
-        Data.addPermissions(cursor, "Delete music", pID = 3)
+        Data.addPermissions(cursor, "Delete song", pID = 3)
         
         Data.addPermissionsToRoles(cursor, rID = 0, pID = 0)
         Data.addPermissionsToRoles(cursor, rID = 1, pID = 0)
