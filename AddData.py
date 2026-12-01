@@ -61,7 +61,7 @@ def add_random_users(cursor, num_users, max_artist = 100, max_listen = 200):
         
         ran_artists = random.sample(all_artists, random_artist_num)
         
-        track_ids = []
+        track_ids = set()
         
         for artist in ran_artists:
             
@@ -74,6 +74,10 @@ def add_random_users(cursor, num_users, max_artist = 100, max_listen = 200):
             tracks = cursor.fetchall()
             
             for t_id in tracks:
+                if t_id[0] in track_ids:
+                    continue
+                track_ids.add(t_id[0])
+
                 if (int(random.uniform(0,1.99)) == 1):
                     fav = int(random.uniform(0,1.99))
                     addListen(cursor, t_id[0], uID, random.randint(1, max_listen), fav)
