@@ -13,7 +13,7 @@ def display_wrapped(cursor, user_id, user_len):
             FROM user_wrap
             WHERE ID = {user_id}
             """
-    json_strings = exeute_query(cursor, query, print_query = False) #get the json string from the user_wrap table
+    json_strings = execute_query(cursor, query, print_query = False) #get the json string from the user_wrap table
     json_string = json_strings[0][0]
     
     query = f"""
@@ -21,7 +21,7 @@ def display_wrapped(cursor, user_id, user_len):
             FROM users
             WHERE ID = {user_id}
             """
-    user_names = exeute_query(cursor, query, print_query = False) #get the json string from the user_wrap table
+    user_names = execute_query(cursor, query, print_query = False) #get the json string from the user_wrap table
     user_name = user_names[0][0]
 
     wrapped_attributes = json.loads(json_string) # Convert the JSON string into a Python list of dictionaries
@@ -49,7 +49,7 @@ if __name__ == "__main__":
             FROM user_wrap
             """
     
-    users = exeute_query(cursor, query, print_query = False)
+    users = execute_query(cursor, query, print_query = False)
     
     result = input("Press Enter for a random user, or type in a specific ID ")
     if (result != ""):
