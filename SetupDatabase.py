@@ -36,9 +36,9 @@ if __name__ == "__main__":
         
         print("Creating Artist & User Accounts")
         Data.create_artist_accounts(cursor)
-        Data.add_random_users(cursor, 1000)
+        Data.add_random_users(cursor, 3)
 
-        Data.addUser(cursor, "Kyler", uID = 23)
+        Data.addUser(cursor, "KylerM23", uID = 23)
         Data.addUser(cursor, "Aiden", uID = 24)
         Data.addUser(cursor, "Levi", uID = 25)
 
