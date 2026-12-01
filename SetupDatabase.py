@@ -33,29 +33,17 @@ if __name__ == "__main__":
         
         db = sqlite3.connect("music.db") #Open/create database file
         cursor = db.cursor()   #Create a cursor object to execute SQL commands
-        
-        print("Creating Artist & User Accounts")
-        Data.create_artist_accounts(cursor)
-        Data.add_random_users(cursor, 3)
 
-        Data.addUser(cursor, "KylerM23", uID = 23)
-        Data.addUser(cursor, "Aiden", uID = 24)
-        Data.addUser(cursor, "Levi", uID = 25)
-
-        print("Roles & Permissions")
+        print("Creating Roles & Permissions")
         Data.addRoles(cursor, "Listener", rID = 0)
         Data.addRoles(cursor, "Artist", rID = 1)
         Data.addRoles(cursor, "Admin", rID = 2)
-
+    
         Data.addPermissions(cursor, "Stream music", pID = 0)
         Data.addPermissions(cursor, "Upload music", pID = 1)
         Data.addPermissions(cursor, "Approve upload", pID = 2)
         Data.addPermissions(cursor, "Delete music", pID = 3)
-
-        Data.addRolesToUsers(cursor, uID = 23, rID = 2)
-        Data.addRolesToUsers(cursor, uID = 24, rID = 0)
-        Data.addRolesToUsers(cursor, uID = 25, rID = 1)
-
+        
         Data.addPermissionsToRoles(cursor, rID = 0, pID = 0)
         Data.addPermissionsToRoles(cursor, rID = 1, pID = 0)
         Data.addPermissionsToRoles(cursor, rID = 1, pID = 1)
@@ -63,6 +51,18 @@ if __name__ == "__main__":
         Data.addPermissionsToRoles(cursor, rID = 2, pID = 1)
         Data.addPermissionsToRoles(cursor, rID = 2, pID = 2)
         Data.addPermissionsToRoles(cursor, rID = 2, pID = 3)
+        
+        print("Creating Artist & User Accounts and Assigning Roles")
+        Data.create_artist_accounts(cursor)
+        Data.add_random_users(cursor, 3)
+
+        Data.addUser(cursor, "KylerM23", uID = 23)
+        Data.addUser(cursor, "Aiden", uID = 24)
+        Data.addUser(cursor, "Levi", uID = 25)
+
+        Data.addRolesToUsers(cursor, uID = 23, rID = 2)
+        Data.addRolesToUsers(cursor, uID = 24, rID = 0)
+        Data.addRolesToUsers(cursor, uID = 25, rID = 1)
 
         Data.load_team_data(cursor, "Data/User_Wrapped.csv")
 
