@@ -1,5 +1,4 @@
-import sqlite3, os, time
-import pandas as pd
+import sqlite3, os
 
 import CreateDataBase as CDB
 import AddData as Data

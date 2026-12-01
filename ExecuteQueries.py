@@ -1,4 +1,4 @@
-import sqlite3, os, time
+import sqlite3, time
 
 def execute_query_timed(cursor, query, display_query = True, display_results = True, return_time = False):
     cursor.execute(query)

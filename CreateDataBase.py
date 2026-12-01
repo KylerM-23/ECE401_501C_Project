@@ -1,4 +1,4 @@
-import sqlite3, os, time
+import sqlite3, os
 import pandas as pd
 
 delete = 0
