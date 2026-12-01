@@ -87,3 +87,54 @@ def upload_music(cursor, artist_id, album_name, track_name, duration_ms, explici
             track_genre,
         ),
     )
+
+def stream_music(cursor, track_name, user_id):
+    # Check by track_name if track exists in tracks table; if so, find the track_id, and add it to user's listen table
+    cursor.execute(
+        """
+        SELECT track_id
+        FROM tracks
+        WHERE track_name = ?;
+        """,
+        (track_name,),
+    )
+
+    track = cursor.fetchone()
+
+    if track is None:
+        print("Track not found")
+        return
+    
+    track_id = track[0]
+
+    # Check if user has already listened to this track; if so, update listen_count by 1
+    cursor.execute(
+        """
+        SELECT listen_count
+        FROM listen
+        WHERE user_id = ? AND track_id = ?;
+        """,
+        (user_id, track_id),
+    )
+
+    listen = cursor.fetchone()
+
+    if listen is not None:
+        cursor.execute(
+            """
+            UPDATE listen
+            SET listen_count = listen_count + 1
+            WHERE user_id = ? AND track_id = ?;
+            """,
+            (user_id, track_id),
+        )
+        return
+
+    # Else, insert a new listen record with listen_count set to 1
+    cursor.execute(
+        """
+        INSERT INTO listen (user_id, track_id, listen_count)
+        VALUES (?, ?, 1);
+        """,
+        (user_id, track_id),
+    )
