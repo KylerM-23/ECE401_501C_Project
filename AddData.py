@@ -47,7 +47,8 @@ def create_artist_accounts(cursor):
     all_artists = get_artists(cursor)
     
     for artist in all_artists:
-        addArtist(cursor, artist[0])
+        artist_id = addArtist(cursor, artist[0])
+        addRolesToUsers(cursor, artist_id, 1)
 
 def add_random_users(cursor, num_users, max_artist = 100, max_listen = 200):
     users = []
@@ -58,6 +59,8 @@ def add_random_users(cursor, num_users, max_artist = 100, max_listen = 200):
         random_artist_num = random.randint(1, max_artist)		#covers people who listen to a few artists to the super fan
         
         uID = addUser(cursor, f"BOT{user}")	#add n number of users
+
+        addRolesToUsers(cursor, uID, 0)
         
         ran_artists = random.sample(all_artists, random_artist_num)
         
