@@ -54,41 +54,8 @@ def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
         print("No tracks found")
         print(query)
         return None
-        
-def upload_music(cursor, artist_id, album_name, track_name, duration_ms, explicit, track_genre):
-    # Check if user's role is 1 (artist) or 2 (admin); if 0 (listener), access denied
-    cursor.execute(
-        """
-        SELECT 1
-        FROM user_roles
-        WHERE user_id = ? AND role_id IN (1, 2)
-        LIMIT 1;
-        """,
-        (artist_id,),
-    )
 
-    if cursor.fetchone() is None:
-        print("ACCESS DENIED; user does not have permission to perform task")
-        return
-
-    submission_id = random.randint(100000, 999999)
-    cursor.execute(
-        """
-        INSERT INTO artist_submission (submission_id, artist_id, album_name, track_name, duration_ms, explicit, track_genre)
-        VALUES (?, ?, ?, ?, ?, ?, ?);
-        """,
-        (
-            submission_id,
-            artist_id,
-            album_name,
-            track_name,
-            duration_ms,
-            explicit,
-            track_genre,
-        ),
-    )
-
-def stream_music(cursor, track_name, user_id):
+def stream_song(cursor, track_name, user_id):
     # Check by track_name if track exists in tracks table; if so, find the track_id, and add it to user's listen table
     cursor.execute(
         """
@@ -137,4 +104,37 @@ def stream_music(cursor, track_name, user_id):
         VALUES (?, ?, 1);
         """,
         (user_id, track_id),
+    )
+        
+def upload_song(cursor, artist_id, album_name, track_name, duration_ms, explicit, track_genre):
+    # Check if user's role is 1 (artist) or 2 (admin); if 0 (listener), access denied
+    cursor.execute(
+        """
+        SELECT 1
+        FROM user_roles
+        WHERE user_id = ? AND role_id IN (1, 2)
+        LIMIT 1;
+        """,
+        (artist_id,),
+    )
+
+    if cursor.fetchone() is None:
+        print("ACCESS DENIED; user does not have permission to perform task")
+        return
+
+    submission_id = random.randint(100000, 999999)
+    cursor.execute(
+        """
+        INSERT INTO artist_submission (submission_id, artist_id, album_name, track_name, duration_ms, explicit, track_genre)
+        VALUES (?, ?, ?, ?, ?, ?, ?);
+        """,
+        (
+            submission_id,
+            artist_id,
+            album_name,
+            track_name,
+            duration_ms,
+            explicit,
+            track_genre,
+        ),
     )
