@@ -64,20 +64,23 @@
   Aiden Tsingine \\
   Dept. of Electrical and Computer Engineering\\
   University of Arizona\\
- Tucson, AZ  85721\\
-  \texttt{EMAIL} \\
+  Tucson, AZ  85721\\
+  SID: 23718875\\
+  \texttt{atsingine@arizona.edu} \\
   \And
   Kyler Martinez \\
   Dept. of Electrical and Computer Engineering\\
   University of Arizona\\
- Tucson, AZ  85721\\
+  Tucson, AZ  85721\\
+  SID: 23981781\\
   \texttt{kylerm23@arizona.edu} \\
    \And
   Levi Wallace \\
   Dept. of Electrical and Computer Engineering\\
   University of Arizona\\
- Tucson, AZ  85721\\
-  \texttt{EMAIL} \\
+  Tucson, AZ  85721\\
+  SID: 23805057\\
+  \texttt{leviw412@arizona.edu} \\
 }
 
 
@@ -91,17 +94,24 @@
 \end{abstract}
 
 \section{Introduction}
-//Hook paragraphs
+//Hook paragraphs: including information on how big the music streaming industry is and why this task is important
 
 
 \subsection{Dataset}
 For our database, we used a dataset composed of about 90k tracks from the Spotify database using their API. \footnote{The original dataset can be found at: \url{https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset}} The dataset has a \textit{track\_id} associated to every track along with general track information such as the track name, album, and artists on the track. There are additional features in the dataset such as whether the track contains explicit language, its  associated genres, and features that describe the sound itself like the loudness which are used in creating a taste profile for a user. These features will be useful in creating the wrapped and producing other useful statistics to the users.
 
 \subsection{Other Work}
-Relational databases use structured data that can be organzied into tables that can be queried. However, problems arise when the data stored is expected to change and has the possibility to be populated for only a subset of the population. Semi-structured data can address this problem and provide a way for each user to have a set of data associated to them but its contents stored slightly differently. Semi-structured data is useful to address the wrapped feature of the database and store the statistics of the users listening data and vary it without changing the entire schema. Semi-structured data has the benefit of reducing the data stored and possibly improving the execution time of queries without the need of spreading the data across multiple columns and potentially tables \cite{eldahshan2022}.
+Relational databases use structured data that can be organized into tables that can be queried. However, problems arise when the data stored is expected to change and has the possibility to be populated for only a subset of the population. Semi-structured data can address this problem and provide a way for each user to have a set of data associated to them but its contents stored slightly differently. Semi-structured data is useful to address the wrapped feature of the database and store the statistics of the users listening data and vary it without changing the entire schema. Semi-structured data has the benefit of reducing the data stored and possibly improving the execution time of queries without the need of spreading the data across multiple columns and potentially tables \cite{eldahshan2022}.
+
+//Background on indexes
 
 Relational databases will often use every attribute in a query to return the desired tuples. \cite{eldahshan2022}
-//Background on indexes
+
+//Find a source for the attribute order and include
+
+//Background on semi-structured data + JSON
+
+//Background on role-based
 
 
 \section{Database Design}
@@ -118,7 +128,7 @@ The database can be divided into three sections, the tracks, the users and roles
 \end{figure}
 
 \subsection{Database Normalization}
-To improve the structure of the database, the \textit{tracks} table needed to be separated into multiple because all of the track attributes would be retrieved for every query. Features such as measures of the exact sound is not necessary for everyday function and will only be used in stat aggregations and taste profile generation and are generally unused in a query for a track. These attributes are treated as a composite attribute \textit{track\_attributes} and are stored in a separate relation of the same name. Tracks can have multiple genres and artists attributed to them and add a redundant entry to the \textit{track} table for each artist and genre. These attributes were treated as multi-valued attributes and were split into their own tables to reduce data redundancy. These changes are illustrated in Figure~\ref{tracks_normal}. The artists of each track were stored in a semi-structured format where each artist was semi-colon separated and this data needed to be split into different entries in the table to be easily queried. The change avoided the need to check the artist strings for the desired artist substring.
+To improve the structure of the database, the \textit{tracks} table needed to be separated into multiple because all of the track attributes would be retrieved for every query. Features such as measures of the exact sound is not necessary for everyday function and will only be used in stat aggregations and taste profile generation and are generally unused in a query for a track. These attributes are treated as a composite attribute \textit{track\_attributes} and are stored in a separate relation of the same name. Tracks can have multiple genres and artists attributed to them and add a redundant entry to the \textit{track} table for each artist and genre. These attributes were treated as multi-valued attributes and were split into their own tables to reduce data redundancy. These changes are illustrated in Figure~\ref{tracks_normal}. The artists of each track were stored in a semi-structured format where each artist was semi-colon separated and this data needed to be split into different entries in the table to be easily queried. The change avoided the need to check the artist strings for the desired artist sub-string.
 
 \begin{figure}
 	\centering
@@ -128,12 +138,12 @@ To improve the structure of the database, the \textit{tracks} table needed to be
 \end{figure}
 
 \subsection{Indexing}
-There were not many oppurtunies for adding indexes to the database because most of the queries would search using the primary keys while the other attributes were returned. However, one instance where indexes would prove useful, users searching for a track by its name and album. Users are likely to search for a track uses paramters such as these unless they are a devleoper or high level user of the database where the \textit{track\_id} may be more convient. To improve these queries, an index {\textit{track\_name}, \textit{album\_name}} was created and added to the \textit{tracks} and the \textit{artist\_submission} schemas.
+Users and developers will interface with the database differently and find some attributes more useful than others. Developers may search the database using the \textit{track\_id} attribute however, users will approach the database wanting to sort by the artist, track name, and the album name. Some of these attributes are associated to a primary key but the track and album name are not primary keys and will be searched while reading the entire tuple. To improve these queries, an index \{\textit{album\_name}, \textit{track\_name}\} was created and added to the \textit{tracks} and the \textit{artist\_submission} schema. The attribute order is crucial because tuples will first be organized by the first attribute of the pair then the second. Searching by the album name will ensure that multiple tracks of the same album are grouped together to traverse the database more efficiently.
 
 \subsection{Database Performance}
-To gauge the performance of the database, a simple query, detailed in Table~\ref{database_query}, was executed to return all tracks and artist names by the band AC/DC. The execution time seen in Table~\ref{database_execution} are the average of 100 executions. For the simplest database structure, the execution time was on average 9.8ms to complete the request. The execution time was found once again when the schema was modified to have the track attributes stored as a separate table to reduce the amount of data accessed when performing queries. When performing the same query but with the modified database we found that the execution time was 5.4 ms, a 45\% improvement. Finally, we fully normalized the database, separating the genre and artists into their own tables to reduce data redundancy and simplify data access. As a result, we needed to modify the query to join the \textit{track} and \textit{track\_artist} tables to gather all the required information. When we did this the execution time for this simple query was 4.0ms, a 59\% improvement overall. Ultimately this has shown that the normalization process is helpful in not only reducing the amount of data stored but the performance as well. 
+To gauge the performance of the database, a simple query, detailed in Table~\ref{database_query}, was executed to return all tracks and artist names by the band AC/DC. The execution time seen in Table~\ref{database_execution} are the average of 100 executions. For the simplest database structure, the execution time was on average 9.8ms to complete the request. The execution time was found once again when the schema was modified to have the track attributes stored as a separate table to reduce the amount of data accessed when performing queries. When performing the same query but with the modified database we found that the execution time was 5.4 ms, a 45\% improvement. Finally, we fully normalized the database, separating the genre and artists into their own tables to reduce data redundancy and simplify data access. As a result, we needed to modify the query to join the \textit{track} and \textit{track\_artist} tables to gather all the required information. When we did this the execution time for this simple query was 4.0 ms, a 59\% improvement overall. Ultimately this has shown that the normalization process is helpful in not only reducing the amount of data stored but the performance as well. 
 
-To determine the impact the index has on query performance, another query was used, detailed in Table~\ref{index_query} which will find the \textit{track\_id} given the album and track name. This query was executed 100 times with the execution time found in Table~\ref{index_execution}. The baseline execution time was 21.95 ms which was reduced to 8.94 ms when the database was normalized.  After the index was applied the execution time was reduced to 0.065 ms, a 99\% reduction in execution time. The index has shown to be impactful to the database and has made the execution time for the query negligble.
+To determine the impact the index has on query performance, another query was used, detailed in Table~\ref{index_query} which will find the \textit{track\_id} given the album and track name. This query was executed 100 times with the execution time found in Table~\ref{index_execution}. The baseline execution time was 21.95 ms which was reduced to 8.94 ms when the database was normalized.  After the index was applied the execution time was reduced to 0.065 ms, a 99\% reduction in execution time. The index significantly reduces the execution time of the query and is effectively negligible.
 
 {
 \linespread{1.2}\selectfont
@@ -214,15 +224,24 @@ To determine the impact the index has on query performance, another query was us
 \end{table}
 }
 
+\section{Role-Based Access Control}
+
+\section{Wrapped Aggregate}
+
+\section{Results \& Analysis}
+\subsection{Database Design}
+// Normalization
+
+\subsection{Role-Based Access Control}
+//
+
+\subsection{Wrapped}
+//
+
 
 \section{Conclusion}
 
-\subsection{Results \& Analysis}
-// Normalization
-// Wrapped
-// Access Control
-
-\subsection{Future Work}
+\subsection{Further Work}
 \subsubsection{Database Design}
 Some areas that could be explored is converting the structured features of the genre into a semi-structured data format like JSON. The artists were originally in a semi-colon separated structure which may have hindered performance because the artist of a song is a commonly queried feature. However, the genre is not queried as often and would be an area to reduce on data redundancy at the cost of some additional processing to query by genre. Indexes were not fully explored in the experiment and in our research found other index types that could have improved query execution time, however, we were satisfied with out performance and could explore other indexing types with a different database management system (DBMS) if improvements are necessary.
 
@@ -266,10 +285,12 @@ MusicDistribute, “How to upload music to Spotify in 2026: Distribution guide 2
 
 \appendix
 
-\section{Technical appendices and supplementary material}
-Technical appendices with additional results, figures, graphs, and proofs may be submitted with the paper submission before the full submission deadline (see above). You can upload a ZIP file for videos or code, but do not upload a separate PDF file for the appendix. There is no page limit for the technical appendices. 
+\section{Project Repository}
+The source code for the project can be found at: 
 
-Note: Think of the appendix as ``optional reading'' for reviewers. The paper must be able to stand alone without the appendix; for example, adding critical experiments that support the main claims to an appendix is inappropriate. 
+\url{https://github.com/KylerM-23/ECE401_501C_Project}.
+
+The repository includes all information needed to get the solution running.
 
 
 

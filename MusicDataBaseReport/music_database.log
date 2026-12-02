@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  30 NOV 2026 12:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  1 DEC 2026 19:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -402,24 +402,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (music_database.aux)
 \openout1 = `music_database.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 87.
+LaTeX Font Info:    ... okay on input line 87.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -487,18 +487,18 @@ LaTeX Font Info:    ... okay on input line 84.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 84.
+Package hyperref Info: Link coloring OFF on input line 87.
 (music_database.out) (music_database.out)
 \@outlinefile=\write3
 \openout3 = `music_database.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 84.
-Package microtype Info: Applying patch `item' on input line 84.
-Package microtype Info: Applying patch `toc' on input line 84.
-Package microtype Info: Applying patch `eqnum' on input line 84.
-Package microtype Info: Applying patch `footnote' on input line 84.
-Package microtype Info: Applying patch `verbatim' on input line 84.
-LaTeX Info: Redefining \microtypesetup on input line 84.
+LaTeX Info: Redefining \microtypecontext on input line 87.
+Package microtype Info: Applying patch `item' on input line 87.
+Package microtype Info: Applying patch `toc' on input line 87.
+Package microtype Info: Applying patch `eqnum' on input line 87.
+Package microtype Info: Applying patch `footnote' on input line 87.
+Package microtype Info: Applying patch `verbatim' on input line 87.
+LaTeX Info: Redefining \microtypesetup on input line 87.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -544,7 +544,7 @@ mr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 88.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 91.
 
 
 (C:\Users\Kyler Martinez\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.
@@ -555,7 +555,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 sa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 88.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 91.
 
 
 (C:\Users\Kyler Martinez\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.
@@ -570,7 +570,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 91
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 94
 .
 
 (C:\Users\Kyler Martinez\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.f
@@ -582,107 +582,140 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 98--98
+Underfull \hbox (badness 10000) in paragraph at lines 101--101
 [][][]\T1/ptm/m/n/8 (+20) The orig-i-nal dataset can be found at: []$\T1/cmtt/m
 /n/8 https : / / www . kaggle . com / datasets / maharshipandya /
  []
 
-
-Underfull \vbox (badness 1168) has occurred while \output is active []
-
- [1
+[1
 
 
 {C:/Users/Kyler Martinez/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/U
 sers/Kyler Martinez/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-<figures/er_diagram.png, id=81, 2399.96625pt x 1312.905pt>
+<figures/er_diagram.png, id=94, 2399.96625pt x 1312.905pt>
 File: figures/er_diagram.png Graphic file (type png)
 <use figures/er_diagram.png>
-Package pdftex.def Info: figures/er_diagram.png  used on input line 115.
+Package pdftex.def Info: figures/er_diagram.png  used on input line 125.
 (pdftex.def)             Requested size: 397.48499pt x 217.44135pt.
-<figures/track_normal.png, id=84, 1907.62688pt x 1029.8475pt>
-File: figures/track_normal.png Graphic file (type png)
-<use figures/track_normal.png>
-Package pdftex.def Info: figures/track_normal.png  used on input line 125.
-(pdftex.def)             Requested size: 317.9892pt x 171.66177pt.
  [2
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.130 \subsection{Indexing}
-                            <./figures/er_diagram.png>]
-Overfull \hbox (6.70581pt too wide) in paragraph at lines 151--154
+l.132 
+       <./figures/er_diagram.png>]
+<figures/track_normal.png, id=103, 1907.62688pt x 1029.8475pt>
+File: figures/track_normal.png Graphic file (type png)
+<use figures/track_normal.png>
+Package pdftex.def Info: figures/track_normal.png  used on input line 135.
+(pdftex.def)             Requested size: 317.9892pt x 171.66177pt.
+
+Overfull \hbox (6.70581pt too wide) in paragraph at lines 161--164
 []\T1/cmtt/m/n/10 FROM tracks JOIN track_artist USING (track_id) 
  []
 
 
-Overfull \hbox (10.62721pt too wide) in paragraph at lines 144--156
+Overfull \hbox (10.62721pt too wide) in paragraph at lines 154--166
  [][] 
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3568) has occurred while \output is active []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3568) has occurred while \output is active []
 
  [3
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.220 \subsection{Results \& Analysis}
-                                      
+l.229 \section{Wrapped Aggregate}
+                                  <./figures/track_normal.png>] [4
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.220 \subsection{Results \& Analysis}
-                                       <./figures/track_normal.png>] [4
+l.250 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.255 
+l.250 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.255 
-      
+l.250 
+      ] [5
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.255 
-      ] [5] (music_database.aux)
+l.297 \end{document}
+                    ] (music_database.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-Package rerunfilecheck Info: File `music_database.out' has not changed.
-(rerunfilecheck)             Checksum: C1EEF25864F9F989CB15D89B1F99BB2B;2074.
+
+
+Package rerunfilecheck Warning: File `music_database.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `music_database.out':
+(rerunfilecheck)             Before: 65399B4BB0BC5F58DECF7362F046FEC8;2329
+(rerunfilecheck)             After:  1293E26EA1293AEC653B3F96A02AFCAD;2636.
  ) 
 Here is how much of TeX's memory you used:
- 13072 strings out of 467871
- 208858 string characters out of 5413983
- 660448 words of memory out of 5000000
- 41556 multiletter control sequences out of 15000+600000
- 672175 words of font info for 194 fonts, out of 8000000 for 9000
+ 13081 strings out of 467871
+ 209018 string characters out of 5413983
+ 661527 words of memory out of 5000000
+ 41559 multiletter control sequences out of 15000+600000
+ 671820 words of font info for 190 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,11n,79p,1259b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
-i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
-/jknappen/ec/dpi600\ectt1000.pk><C:/Users/Kyler Martinez/AppData/Local/Programs
-/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Kyler Martinez/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/A
-ppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler M
-artinez/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on music_database.pdf (5 pages, 323714 bytes).
+ 72i,11n,79p,1260b,544s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{subsubsection.4.1.3} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.4.1.2} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.4.1.1} has been referenced but does n
+ot exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.3} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.2} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+ <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi6
+00\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ectt1000.pk><C:/Users/Kyler Martinez/AppData/Local/Programs/M
+iKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Kyler Martinez/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/App
+Data/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler Mar
+tinez/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on music_database.pdf (5 pages, 331413 bytes).
 PDF statistics:
- 223 PDF objects out of 1000 (max. 8388607)
- 35 named destinations out of 1000 (max. 500000)
- 48771 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 264 PDF objects out of 1000 (max. 8388607)
+ 47 named destinations out of 1000 (max. 500000)
+ 48795 words of extra memory for PDF output out of 51595 (max. 10000000)
 
