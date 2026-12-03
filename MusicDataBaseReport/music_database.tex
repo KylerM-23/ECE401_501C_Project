@@ -101,15 +101,11 @@ Music streaming has become integral in the lives of those in the United States a
 For our database, we used a dataset composed of about 90k tracks from the Spotify database using their API. \footnote{The original dataset can be found at: \url{https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset}} The dataset has a \textit{track\_id} associated to every track along with general track information such as the track name, album, and artists on the track. There are additional features in the dataset such as whether the track contains explicit language, its  associated genres, and features that describe the sound itself like the loudness which are used in creating a taste profile for a user. These features will be useful in creating the wrapped and producing other useful statistics to the users.
 
 \subsection{Other Work}
-Relational databases use structured data that can be organized into tables that can be queried. However, problems arise when the data stored is expected to change and has the possibility to be populated for only a subset of the population. Semi-structured data can address this problem and provide a way for each user to have a set of data associated to them but its contents stored slightly differently. Semi-structured data is useful to address the wrapped feature of the database and store the statistics of the users listening data and vary it without changing the entire schema. Semi-structured data has the benefit of reducing the data stored and possibly improving the execution time of queries without the need of spreading the data across multiple columns and potentially tables \cite{eldahshan2022}.
+The primary method for reducing data redundancy and possibly improving execution speeds for a database is through normalization. Database normalization is the process of reducing a schema into sub-schemas to reduce redundant data that would appear in a table \cite{kumar2017}. When normalizing a schema, there are many formats to conform to such Boyce-Codd (BCNF) or Third-Normal Form (3NF) which will eliminate data redundancy and preserve functional dependencies when deconstructing the original table. However, designers may need to deviate from these standards as these can produce multiple tables that require join operations that can reduce the performance of the database if they are performed often. Designers may take liberties in normalization and make exceptions when needed due to the increase in Big Data applications increasing the quantity of unstructured data.
 
-//Background on indexes
+Relational databases use structured data that can be organized into tables that can be queried. However, problems arise when the data stored is expected to change and has the possibility to be populated for only a subset of the population. Semi-structured data has a common data format but its contents can vary. One example of this format is JSON and is critical in the Big Data Era and will enable a database to store data common to each user but modify the format or add new data as the needs arise. Semi-structured data has the benefit of reducing the data stored compared to storing multiple tuples for multi-valued attributes which can improve execution time by scanning fewer rows and reducing the number of joins needed to complete the request \cite{eldahshan2022}.
 
-Relational databases will often use every attribute in a query to return the desired tuples. \cite{eldahshan2022}
-
-//Find a source for the attribute order and include
-
-//Background on semi-structured data + JSON
+The execution plan of a query will scan every attribute in a query to return the desired tuples with the exception of primary keys that can search more quickly. However, many queries require other attributes to be completed and can be benefited if tuples are further grouped together. Indexes are a data structure that store the locations of rows that can be sorted by a set of attributes that can be quickly traversed \cite{abbas2021}. The attributes can be selected to sort together tuples that share a common attribute that can group multiple tuples together and reduce the amount of comparisons needed to locate the desired tuples \cite{graefe2003}.
 
 //Background on role-based
 
@@ -240,6 +236,7 @@ To determine the impact the index has on query performance, another query was us
 
 
 \section{Conclusion}
+//CONCLUSION
 
 \subsection{Further Work}
 \subsubsection{Database Design}
@@ -259,13 +256,6 @@ Some areas that could be explored is converting the structured features of the g
 \bibitem{rotd2026}
 RecordoftheDay, “RIAA reports \$6 billion in mid-year recorded music revenue ...,” RIAA reports \$6 billion in mid-year recorded music revenue, with growth across every major category, https://www.recordoftheday.com/on-the-move/news-press/riaa-reports-6-billion-in-mid-year-recorded-music-revenue-with-growth-across-every-major-category (accessed Dec. 2, 2026). 
 
-\bibitem{sandhu1996}
-R. S. Sandhu, E. J. Coyne, H. L. Feinstein and C. E. Youman, “Role-based access control models,” 1996
-
-\bibitem{stavrovsky2025}
-M. E. Stavrovsky, T. A. Nosenko, E. S. Postnikova, A. V. Ragutkin, I. M. Sidorov and M. I. Sidorov, “Optimizing SQL Queries to Improve the Performance of Information Systems,” 2025
-
-
 \bibitem{kumar2017}
 K. Kumar and S. K. Azad, “Database normalization design pattern,” 2017
 
@@ -274,6 +264,18 @@ K. ElDahshan et al., “Handling Big Data in relational database management syst
 
 \bibitem{abbas2021}
 A. Abbas and K. Ahmad, “An Integrated Indexing Approach to Improve Query Processing,” 2021
+
+\bibitem{graefe2003}
+Goetz Graefe., "Sorting And Indexing With Partitioned B-Trees," Proceedings of the First Biennial Conference on Innovative Data Systems Research (CIDR), 2003
+
+\bibitem{sandhu1996}
+R. S. Sandhu, E. J. Coyne, H. L. Feinstein and C. E. Youman, “Role-based access control models,” 1996
+
+\bibitem{stavrovsky2025}
+M. E. Stavrovsky, T. A. Nosenko, E. S. Postnikova, A. V. Ragutkin, I. M. Sidorov and M. I. Sidorov, “Optimizing SQL Queries to Improve the Performance of Information Systems,” 2025
+
+
+
 
 \bibitem{musicdistribute}
 MusicDistribute, “How to upload music to Spotify in 2026: Distribution guide 2026,” Music Distribution, https://musicdistribute.com/guides/how-to-upload-music-to-spotify/ 2026

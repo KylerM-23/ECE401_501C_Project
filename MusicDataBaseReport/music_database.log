@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  1 DEC 2026 20:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  2 DEC 2026 19:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -592,36 +592,35 @@ Underfull \hbox (badness 10000) in paragraph at lines 101--101
 
 {C:/Users/Kyler Martinez/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/U
 sers/Kyler Martinez/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-<figures/er_diagram.png, id=103, 2399.96625pt x 1312.905pt>
+<figures/er_diagram.png, id=105, 2399.96625pt x 1312.905pt>
 File: figures/er_diagram.png Graphic file (type png)
 <use figures/er_diagram.png>
-Package pdftex.def Info: figures/er_diagram.png  used on input line 125.
+Package pdftex.def Info: figures/er_diagram.png  used on input line 121.
 (pdftex.def)             Requested size: 397.48499pt x 217.44135pt.
- [2
+<figures/track_normal.png, id=108, 1907.62688pt x 1029.8475pt>
+File: figures/track_normal.png Graphic file (type png)
+<use figures/track_normal.png>
+Package pdftex.def Info: figures/track_normal.png  used on input line 131.
+(pdftex.def)             Requested size: 317.9892pt x 171.66177pt.
+ [2] [3
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.130 \subsection{Database Normalization}
-                                          <./figures/er_diagram.png>]
-<figures/track_normal.png, id=113, 1907.62688pt x 1029.8475pt>
-File: figures/track_normal.png Graphic file (type png)
-<use figures/track_normal.png>
-Package pdftex.def Info: figures/track_normal.png  used on input line 135.
-(pdftex.def)             Requested size: 317.9892pt x 171.66177pt.
- [3
+l.141 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.147 
-       <./figures/track_normal.png>]
-Overfull \hbox (6.70581pt too wide) in paragraph at lines 161--164
+l.141 
+       <./figures/er_diagram.png> <./figures/track_normal.png>]
+Overfull \hbox (6.70581pt too wide) in paragraph at lines 157--160
 []\T1/cmtt/m/n/10 FROM tracks JOIN track_artist USING (track_id) 
  []
 
 
-Overfull \hbox (10.62721pt too wide) in paragraph at lines 154--166
+Overfull \hbox (10.62721pt too wide) in paragraph at lines 150--162
  [][] 
  []
 
@@ -630,27 +629,27 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.247 
-      
+l.238 \section{Conclusion}
+                          
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.247 
-      
+l.238 \section{Conclusion}
+                          
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.247 
-      ]
-Underfull \hbox (badness 1484) in paragraph at lines 260--261
+l.238 \section{Conclusion}
+                          ]
+Underfull \hbox (badness 1484) in paragraph at lines 257--258
 []\T1/ptm/m/n/9 (+20) RecordoftheDay, ^^PRIAA re-ports $6 bil-lion in mid-year 
 recorded mu-sic rev-enue ...,^^Q RIAA re-
  []
 
 
-Underfull \hbox (badness 2608) in paragraph at lines 260--261
+Underfull \hbox (badness 2608) in paragraph at lines 257--258
 \T1/ptm/m/n/9 (+20) ports $6 bil-lion in mid-year recorded mu-sic rev-enue, wit
 h growth across ev-ery ma-jor cat-e-
  []
@@ -660,8 +659,8 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.300 \end{document}
-                    ] (music_database.aux)
+l.299 
+      ] [6] (music_database.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -670,13 +669,13 @@ Package rerunfilecheck Info: File `music_database.out' has not changed.
 (rerunfilecheck)             Checksum: 1293E26EA1293AEC653B3F96A02AFCAD;2636.
  ) 
 Here is how much of TeX's memory you used:
- 13092 strings out of 467871
- 209093 string characters out of 5413983
- 662542 words of memory out of 5000000
- 41564 multiletter control sequences out of 15000+600000
- 672340 words of font info for 198 fonts, out of 8000000 for 9000
+ 13106 strings out of 467871
+ 209243 string characters out of 5413983
+ 663937 words of memory out of 5000000
+ 41567 multiletter control sequences out of 15000+600000
+ 672730 words of font info for 204 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,11n,79p,1260b,552s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,11n,79p,1260b,548s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
 i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
 /jknappen/ec/dpi600\ectt1000.pk><C:/Users/Kyler Martinez/AppData/Local/Programs
@@ -684,9 +683,9 @@ i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
 cal/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/A
 ppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler M
 artinez/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on music_database.pdf (5 pages, 333324 bytes).
+Output written on music_database.pdf (6 pages, 335966 bytes).
 PDF statistics:
- 264 PDF objects out of 1000 (max. 8388607)
- 41 named destinations out of 1000 (max. 500000)
+ 272 PDF objects out of 1000 (max. 8388607)
+ 43 named destinations out of 1000 (max. 500000)
  48811 words of extra memory for PDF output out of 51595 (max. 10000000)
 
