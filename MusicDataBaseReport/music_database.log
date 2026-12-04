@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  2 DEC 2026 19:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  3 DEC 2026 20:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -629,27 +629,27 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.238 \section{Conclusion}
-                          
+l.232 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.238 \section{Conclusion}
-                          
+l.232 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.238 \section{Conclusion}
-                          ]
-Underfull \hbox (badness 1484) in paragraph at lines 257--258
+l.232 
+      ]
+Underfull \hbox (badness 1484) in paragraph at lines 260--261
 []\T1/ptm/m/n/9 (+20) RecordoftheDay, ^^PRIAA re-ports $6 bil-lion in mid-year 
 recorded mu-sic rev-enue ...,^^Q RIAA re-
  []
 
 
-Underfull \hbox (badness 2608) in paragraph at lines 257--258
+Underfull \hbox (badness 2608) in paragraph at lines 260--261
 \T1/ptm/m/n/9 (+20) ports $6 bil-lion in mid-year recorded mu-sic rev-enue, wit
 h growth across ev-ery ma-jor cat-e-
  []
@@ -659,7 +659,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.299 
+l.273 
       ] [6] (music_database.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -669,13 +669,13 @@ Package rerunfilecheck Info: File `music_database.out' has not changed.
 (rerunfilecheck)             Checksum: 1293E26EA1293AEC653B3F96A02AFCAD;2636.
  ) 
 Here is how much of TeX's memory you used:
- 13106 strings out of 467871
- 209243 string characters out of 5413983
+ 13118 strings out of 467871
+ 209342 string characters out of 5413983
  663937 words of memory out of 5000000
  41567 multiletter control sequences out of 15000+600000
- 672730 words of font info for 204 fonts, out of 8000000 for 9000
+ 673250 words of font info for 212 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,11n,79p,1260b,548s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,11n,79p,1260b,632s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
 i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
 /jknappen/ec/dpi600\ectt1000.pk><C:/Users/Kyler Martinez/AppData/Local/Programs
@@ -683,7 +683,7 @@ i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
 cal/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/A
 ppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler M
 artinez/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on music_database.pdf (6 pages, 335966 bytes).
+Output written on music_database.pdf (6 pages, 337161 bytes).
 PDF statistics:
  272 PDF objects out of 1000 (max. 8388607)
  43 named destinations out of 1000 (max. 500000)

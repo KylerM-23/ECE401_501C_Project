@@ -226,7 +226,10 @@ To determine the impact the index has on query performance, another query was us
 
 \section{Results \& Analysis}
 \subsection{Database Design}
-// Normalization
+Through our experimentation, normalization improved query performance and reduced the amount of storage required for the track component of the database. The tuple count in the tracks table was reduced by (n-1) + (m-1), where n is the number of artists and m is the number of genres. Separating the track components and treating them as a composite attribute stored in another table improved the design the most and was low risk as this data type was critical for our design application but would not be frequently accessed and updated rarely, only in the event an artist needed to modify the song. As a result, query execution time decreased due to scanning fewer rows.
+
+Additionally, indexes improved queries that used attributes that were not part of the primary key. The index (album\_name, track\_name), grouped tuples with similar album names which improved the execution time since tracks in differing albums can skip large portions of data while searching and similar data can be gathered at the same time. The index has a penalty of adding additional space to the database but drastically reduced the time needed to retrieve data.
+
 
 \subsection{Role-Based Access Control}
 //
