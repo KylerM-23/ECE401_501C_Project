@@ -1,6 +1,9 @@
 import sqlite3, time
 
+#This file is for benchmarking the database and may have redundant information
+
 def execute_query_timed(cursor, query, display_query = True, display_results = True, return_time = False):
+    #timed version of execute query
     cursor.execute(query)
     
     t = time.perf_counter_ns()

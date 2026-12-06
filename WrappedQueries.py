@@ -1,6 +1,8 @@
 import json
 import sqlite3
 
+#Collection of the queries used for the final wrapped
+
 # Subquery that turns a track's artists into one string ("Artist A, Artist B")
 ARTISTS_OF_TRACK = """(SELECT GROUP_CONCAT(artist, ', ')
                        FROM track_artist ta

@@ -3,7 +3,11 @@ from DBFunctions import *
 import random
 import pandas as pd
 
+#Functions to help add data to the database
+
 def addUser(cursor, uName, uID = None, u_Start = 100000, u_End = 999999):
+    #add user will add a user to the database and assign them an ID unless one is provided.
+    
     if uID is None:
         while True:
             ID = random.randint(u_Start, u_End)
@@ -13,7 +17,7 @@ def addUser(cursor, uName, uID = None, u_Start = 100000, u_End = 999999):
     else:
         ID = uID
 
-        cursor.execute("SELECT 1 FROM users WHERE ID = ?", (ID,))
+        cursor.execute("SELECT 1 FROM users WHERE ID = ?", (ID,))	#Check if the user already exists.
         if cursor.fetchone() is not None:
             return ID
         
@@ -27,7 +31,7 @@ def addUser(cursor, uName, uID = None, u_Start = 100000, u_End = 999999):
     return ID
 
 def addArtist(cursor, aName):
-    return addUser(cursor, aName, u_Start = 10000, u_End = 99999)
+    return addUser(cursor, aName, u_Start = 10000, u_End = 99999) #Artists have a separate user ID range
 
 def addListen(cursor, tID, uID, listensNum, fav):
     if tID is None:
@@ -48,6 +52,8 @@ def create_artist_accounts(cursor):
         addRolesToUsers(cursor, artist_id, 1)
 
 def add_random_users(cursor, num_users, max_artist = 100, max_listen = 200):
+    #add_random_users will create bot accounts that listen to a random number of artists and to a random amount of their songs.
+    
     users = []
     
     all_artists = get_artists(cursor)
@@ -120,6 +126,8 @@ def addPermissionsToRoles(cursor, rID, pID):
     return
         
 def load_team_data(cursor, file):
+    #special data addition for the team to make their own user and songs
+    
     df = pd.read_csv(file)
     
     user_id = []
@@ -137,6 +145,8 @@ def load_team_data(cursor, file):
     return
     
 if __name__ == "__main__":
+    
+    #demo code for adding data
     
     db = sqlite3.connect("music.db") #Open/create database file
 

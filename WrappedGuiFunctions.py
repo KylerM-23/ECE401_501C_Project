@@ -2,6 +2,8 @@ import tkinter as tk
 import random
 import textwrap
 
+#Helper functions for creating the wrapped GUI
+
 POS_MAX = 6000
 division = POS_MAX/6
 slope = 255/division
@@ -18,11 +20,13 @@ MAX_CHAR = 50
 index = 0
 
 def rainbow_bg(root, POS):
+    #Code to make the rainbow background for the GUI
+    
     POS += 10
     if (POS > POS_MAX):
         POS = 0
     
-    if (POS < division):
+    if (POS < division):	#These ranges go through the color spectrum
         R = 255
         G = slope * (POS)
         B = 0
@@ -56,7 +60,7 @@ def rainbow_bg(root, POS):
     root.after(16, rainbow_bg, root,POS)
     
 def process_string(string):
-    new_string = textwrap.fill(string, width = MAX_CHAR)
+    new_string = textwrap.fill(string, width = MAX_CHAR) #Helps manage long strings
     return new_string
 
 def process_wrap(wrapped_dictionary, wrapped_attributes):

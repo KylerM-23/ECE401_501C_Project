@@ -4,6 +4,9 @@ import CreateDataBase as CDB
 import AddData as Data
 import WrappedQueries as WQ
 
+#Setup databases is a combination of CreateDataBase, AddData, and creating the wrapped queries.
+#This is made as an all in one easy to call function
+
 if __name__ == "__main__":
     delete = 0
     
@@ -54,7 +57,7 @@ if __name__ == "__main__":
         
         print("Creating Artist & User Accounts and Assigning Roles")
         Data.create_artist_accounts(cursor)
-        Data.add_random_users(cursor, 50)
+        Data.add_random_users(cursor, 1000)
 
         Data.addUser(cursor, "KylerM23", uID = 23)
         Data.addUser(cursor, "Aiden", uID = 24)

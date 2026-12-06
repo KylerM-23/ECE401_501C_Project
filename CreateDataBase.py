@@ -1,10 +1,9 @@
 import sqlite3, os
 import pandas as pd
 
-delete = 0
+#Create database contains all the code needed to create an empty database with the necessary tables
 
-# If the table exists, the program will fail and delete the one already found
-# Just re-run. Will come up with a better solution later.
+delete = 0
 
 def load_data(db, table_name, file):
     df = pd.read_csv(file)
@@ -173,6 +172,9 @@ def create_tables(cursor):
         ''')
     
 def separate_track_artists(cursor):
+    #The original dataset stores the artists as a single string with each artist separated by a ;
+    #We need to separate these so we can have structured data in the database
+    
     cursor.execute('''
         SELECT DISTINCT track_id, artists
         FROM songs
