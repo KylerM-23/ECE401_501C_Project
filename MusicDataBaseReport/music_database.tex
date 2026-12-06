@@ -108,7 +108,7 @@
 	
 	The execution plan of a query will scan every attribute in a query to return the desired tuples with the exception of primary keys that can search more quickly. However, many queries require other attributes to be completed and can be benefited if tuples are further grouped together. Indexes are a data structure that store the locations of rows that can be sorted by a set of attributes that can be quickly traversed \cite{abbas2021}. The attributes can be selected to sort together tuples that share a common attribute that can group multiple tuples together and reduce the amount of comparisons needed to locate the desired tuples \cite{graefe2003}.
 	
-	//Background on role-based - Aiden
+	Unauthorized access from users interacting with the commercial database can be detrimental to an organization regarding customer confidence and loss/manipulation of private data in the database, and access control helps to prevent that. Assigning roles allows organizations to centrally control and maintain access rights. Utilizing the base model for role-based access control (RBAC) from \cite{sandhu1996} contains the minimum requirements needed for this database.
 	
 	
 	\section{Database Design}
@@ -245,7 +245,43 @@
 	}
 	
 	\section{Role-Based Access Control}
-	- Aiden
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=1.0\textwidth]{figures/RBAC Model.png}
+		\caption{RBAC Model of Music Streaming Database}
+		\label{rbac_model}
+	\end{figure}
+
+	{
+		\linespread{1.2}\selectfont
+		\begin{table}
+			\caption{RBAC Query}
+			\label{rbac_query}
+			\centering
+			\begin{tabular}{ p{7.5cm}}
+				\hline
+				Query\\
+				\hline
+				\verb|SELECT name| \newline
+				\verb|FROM roles_permission| \newline
+				\verb|	JOIN permissions ON| \newline
+				\verb|	roles_permission.permission_id = permissions.ID| \newline
+				\verb|WHERE role_id = X IN (| \newline
+				\verb|	SELECT role_id| \newline
+				\verb|	FROM user_roles| \newline
+				\verb|	WHERE user_id = ?| \newline
+				\verb|)| \\
+				\hline
+			\end{tabular}
+		\end{table}
+	}
+
+	Role-based access control (RBAC) is a method of regulating access to resources based on the roles of individual users within an organization. In our music streaming database, RBAC ensures that only authorized users can perform specific actions, such as listening to tracks, uploading tracks, approving the tracks to be uploaded, and deleting the tracks. By assigning roles and defining permissions, we can centrally manage access rights and enhance the security of the database.
+
+	Figure~\ref{rbac_model} illustrates our RBAC base model. The sets represent the entities (user, roles, permissions) and the connecting lines represent the relationships (user_roles, roles_permission) taken from Figure~\ref{rbac_model}. Every entity schema contains attributes name and ID. The relationship schemas use the entities' IDs for querying the user's role assignment and role's permission assignment needed to reflect what the user can and cannot do with the database. Upon initial set-up of the database, every user of the database is automatically assigned the role of listener. In addition, every existing artist in the database is granted an artist role. From the model shown above, the difference between a listener and an artist is that listeners have permission to stream music, meanwhile artists can do that and upload music. Admins can perform all permissions including approving uploads and deleting music.
+
+	Our RBAC implementation only uses one query, detailed in Table~\ref{rbac_query}, that finds the user's permissions for interacting with the database given their user_id when logging in.
 	
 	\section{Wrapped Aggregate}
 	-Levi
@@ -275,7 +311,7 @@
 	Some areas that could be explored is converting the structured features of the genre into a semi-structured data format like JSON. The artists were originally in a semi-colon separated structure which may have hindered performance because the artist of a song is a commonly queried feature. However, the genre is not queried as often and would be an area to reduce on data redundancy at the cost of some additional processing to query by genre. Indexes were not fully explored in the experiment and in our research found other index types that could have improved query execution time, however, we were satisfied with the performance and could explore other indexing types with a different database management system (DBMS) if improvements are necessary.
 	
 	\subsubsection{Role-Based Access Control}
-	// - Aiden
+	Implementing comprehensive audit logging can be critical for detecting and responding to unauthorized access attempts. By maintaining an audit table that tracks all sensitive operations (such as uploads, deletions, and permission changes) along with the user, timestamp, and action type, the system can provide accountability and facilitate compliance with regulatory requirements. In addition, ensuring that all foreign keys used in RBAC queries are properly indexed is essential for maintaining fast permission lookups. Specifically, indexes on \textit{user\_id}, \textit{role\_id}, and \textit{permission\_id} in the \textit{user\_roles} and \textit{roles\_permission} tables will significantly improve the performance of the RBAC permission query shown in Table~\ref{rbac_query}. Without these indexes, the JOIN operations would require full table scans, resulting in degraded query performance as the user and role tables grow.
 	
 	\subsubsection{Wrapped}
 	The queries for the wrapped computation are not fully optimized and could be modified such that data is filtered more before JOIN operations occur. Additionally, the parameters that are common to each user can be computed once and stored in one location for easy retrieval rather than recalculating every function call which drastically increased the processing time of the queries. Finally, the wrapped summary for each user can be computed independently of each other giving way for the ability to use a distributed model to compute each user's wrapped result which will be critical if our database size was that of Spotify's with millions of users across the world.
