@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  5 DEC 2026 08:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  6 DEC 2026 07:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -592,17 +592,29 @@ Underfull \hbox (badness 10000) in paragraph at lines 102--102
 
 {C:/Users/Kyler Martinez/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/U
 sers/Kyler Martinez/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-<figures/er_diagram.png, id=105, 2399.96625pt x 1312.905pt>
+<figures/er_diagram.png, id=106, 2399.96625pt x 1312.905pt>
 File: figures/er_diagram.png Graphic file (type png)
 <use figures/er_diagram.png>
 Package pdftex.def Info: figures/er_diagram.png  used on input line 122.
 (pdftex.def)             Requested size: 397.48499pt x 217.44135pt.
+
+Underfull \vbox (badness 1270) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1270) has occurred while \output is active []
+
  [2]
-<figures/track_normal.png, id=117, 1907.62688pt x 1029.8475pt>
+<figures/track_normal.png, id=119, 1907.62688pt x 1029.8475pt>
 File: figures/track_normal.png Graphic file (type png)
 <use figures/track_normal.png>
 Package pdftex.def Info: figures/track_normal.png  used on input line 132.
 (pdftex.def)             Requested size: 317.9892pt x 171.66177pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [3
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
@@ -625,55 +637,77 @@ Overfull \hbox (10.62721pt too wide) in paragraph at lines 153--165
  [][] 
  []
 
+<figures/RBAC Model.png, id=132, 601.74812pt x 173.64874pt>
+File: figures/RBAC Model.png Graphic file (type png)
+<use figures/RBAC Model.png>
+Package pdftex.def Info: figures/RBAC Model.png  used on input line 251.
+(pdftex.def)             Requested size: 397.48499pt x 114.70656pt.
 
-Underfull \vbox (badness 5622) has occurred while \output is active []
+Overfull \hbox (38.54282pt too wide) in paragraph at lines 266--275
+[] \T1/cmtt/m/n/10 roles_permission.permission_id = permissions.ID 
+ []
 
 
-Underfull \vbox (badness 5622) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.249 	
-       
+l.281 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.249 	
-       
+l.281 
+      ] [5
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.249 	
-       ] [5
+l.281 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.269 	\section{Conclusion}
-                           
+l.281 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.269 	\section{Conclusion}
-                           ]
-Underfull \hbox (badness 1484) in paragraph at lines 289--290
+l.281 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.281 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.281 
+       <./figures/RBAC Model.png>] [6]
+Underfull \hbox (badness 1484) in paragraph at lines 325--326
 []\T1/ptm/m/n/9 (+20) RecordoftheDay, ^^PRIAA re-ports $6 bil-lion in mid-year 
 recorded mu-sic rev-enue ...,^^Q RIAA re-
  []
 
 
-Underfull \hbox (badness 2608) in paragraph at lines 289--290
+Underfull \hbox (badness 2608) in paragraph at lines 325--326
 \T1/ptm/m/n/9 (+20) ports $6 bil-lion in mid-year recorded mu-sic rev-enue, wit
 h growth across ev-ery ma-jor cat-e-
  []
 
-[6] [7] (music_database.aux)
+[7] [8] (music_database.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -682,13 +716,13 @@ Package rerunfilecheck Info: File `music_database.out' has not changed.
 (rerunfilecheck)             Checksum: 1293E26EA1293AEC653B3F96A02AFCAD;2636.
  ) 
 Here is how much of TeX's memory you used:
- 13142 strings out of 467871
- 209559 string characters out of 5413983
- 664933 words of memory out of 5000000
- 41568 multiletter control sequences out of 15000+600000
- 674540 words of font info for 226 fonts, out of 8000000 for 9000
+ 13163 strings out of 467871
+ 209884 string characters out of 5413983
+ 668532 words of memory out of 5000000
+ 41577 multiletter control sequences out of 15000+600000
+ 675120 words of font info for 232 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,11n,79p,1262b,640s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,11n,79p,1262b,624s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
 i600\ectt0800.pk> <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour
 /jknappen/ec/dpi600\ectt1000.pk><C:/Users/Kyler Martinez/AppData/Local/Programs
@@ -700,9 +734,9 @@ lvetic/uhvr8a.pfb><C:/Users/Kyler Martinez/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/AppData/Local/Programs/MiKT
 eX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler Martinez/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on music_database.pdf (7 pages, 368583 bytes).
+Output written on music_database.pdf (8 pages, 414315 bytes).
 PDF statistics:
- 295 PDF objects out of 1000 (max. 8388607)
- 45 named destinations out of 1000 (max. 500000)
- 48811 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 309 PDF objects out of 1000 (max. 8388607)
+ 48 named destinations out of 1000 (max. 500000)
+ 48816 words of extra memory for PDF output out of 51595 (max. 10000000)
 
