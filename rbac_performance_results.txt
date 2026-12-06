@@ -1,0 +1,22 @@
+RBAC Permission Query Performance Test Results
+============================================================
+
+WITHOUT RBAC INDEXES:
+  Total queries:    2991200
+  Min time:         0.0716 ms
+  Max time:         7.4730 ms
+  Average time:     0.0955 ms
+  Median time:      0.0796 ms
+  Std deviation:    0.0539 ms
+
+WITH RBAC INDEXES:
+  Total queries:    2991200
+  Min time:         0.0712 ms
+  Max time:         37.8156 ms
+  Average time:     0.1005 ms
+  Median time:      0.0830 ms
+  Std deviation:    0.0636 ms
+
+PERFORMANCE IMPROVEMENT:
+  Average improvement: -0.0050 ms (-5.3% faster)
+  Speedup factor:      0.95x
