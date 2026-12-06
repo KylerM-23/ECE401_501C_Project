@@ -5,6 +5,8 @@ import random
 import sqlite3
 from DBFunctions import *
 
+#Program to start the wrapped GUI
+
 def display_wrapped(cursor, user_id, user_len):
     json_string = ""
 

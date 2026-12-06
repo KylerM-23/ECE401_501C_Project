@@ -3,7 +3,11 @@ import random
 import string
 from WrappedQueries import build_wrapped_json
 
+#DBFunctions contains commonly used functions to help interacting with the database
+
 def execute_query(cursor, query, print_query = False):
+    #Execute + print query for debug
+    
     if print_query:
         print(query)
     
@@ -23,6 +27,7 @@ def get_artists(cursor):
     return execute_query(cursor, query)
 
 def find_track_ID(cursor, track_name, album_name = None, artist_name = None):
+    #This function will find the track_ID based on if you provide the track name along with the album and artist
     
     predicate = f" WHERE track_name = '{track_name}'"
     
