@@ -3,6 +3,9 @@
 ## Introduction
 This repository has a database for a music streaming database similar to those used by services like Spotify and Apple Music. The end result is a database system to query track IDs from the Spotify API, implement role based access control for the database, and generate a display of a user's listening habits in a "wrapped" view.
 
+## Dataset
+Our dataset is from the Spotify database and includes 89.7k songs and song attributes like the energy, loudness, etc. The dataset can be found at [Kaggle Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset).
+
 ## Repo Contents
 * Data
   - Contains the original songs.csv dataset along with additional data for toy user data.
@@ -14,6 +17,8 @@ This repository has a database for a music streaming database similar to those u
   - Code needed to build the Wrapped JSON strings.
 * WrappedGUI.py
   - Contains the code to build the wrapped GUI and select a user to be displayed.
+* InteractDB.py
+  - Contains the code to interface with the database and add and approve new additions. Role-based access demo.
 * Supporting Files
   - requirements.txt - list of libraries needed to be installed for Python
   - AddData.py - Functions for adding users and random listening data.
@@ -40,8 +45,9 @@ This repository has a database for a music streaming database similar to those u
       - Will create a JSON wrapped string for each user in the database with listening data.
 
 ## Using the DataBase
-Running WrappedGUI.py will aspect to input a specific user ID if you know one (23, 24, 25 are toy examples) or you can leave it blank and press enter to view a random user. An example interaction with the database is seen below.
+Running WrappedGUI.py will aspect to input a specific user ID if you know one (23, 24, 25 are toy examples) or you can leave it blank and press enter to view a random user. An example interaction with the database is seen below. Running IntefaceDB.py will enable users to login and see the roles they have and modify the database such as adding new tracks, listening to tracks, and approving submissions.
 <img src="./Repo_IMG/terminal.png" width="50%">
 <img src="./Repo_IMG/gui.png" width="50%">
+<img src="./Repo_IMG/rbac.png" width="50%">
 
   
