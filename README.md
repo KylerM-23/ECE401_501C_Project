@@ -46,8 +46,11 @@ Our dataset is from the Spotify database and includes 89.7k songs and song attri
 
 ## Using the DataBase
 Running WrappedGUI.py will aspect to input a specific user ID if you know one (23, 24, 25 are toy examples) or you can leave it blank and press enter to view a random user. An example interaction with the database is seen below. Running IntefaceDB.py will enable users to login and see the roles they have and modify the database such as adding new tracks, listening to tracks, and approving submissions.
+
 <img src="./Repo_IMG/terminal.png" width="50%">
+
 <img src="./Repo_IMG/gui.png" width="50%">
-<img src="./Repo_IMG/rbac.png" width="50%">
+
+<img src="./Repo_IMG/rbac.png" width="100%">
 
   
