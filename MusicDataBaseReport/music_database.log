@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  6 DEC 2026 18:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  6 DEC 2026 20:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -763,10 +763,10 @@ h growth across ev-ery ma-jor cat-e-
  []
 
 
-Underfull \vbox (badness 3919) has occurred while \output is active []
+Underfull \vbox (badness 1783) has occurred while \output is active []
 
 
-Underfull \vbox (badness 3919) has occurred while \output is active []
+Underfull \vbox (badness 1783) has occurred while \output is active []
 
  [10]
 [11] (music_database.aux)
@@ -778,11 +778,11 @@ Package rerunfilecheck Info: File `music_database.out' has not changed.
 (rerunfilecheck)             Checksum: 3527E6C1E77483B17D977C9BB3F8E469;2928.
  ) 
 Here is how much of TeX's memory you used:
- 13245 strings out of 467871
- 211376 string characters out of 5413983
- 666506 words of memory out of 5000000
+ 13242 strings out of 467871
+ 211349 string characters out of 5413983
+ 666715 words of memory out of 5000000
  41619 multiletter control sequences out of 15000+600000
- 676783 words of font info for 251 fonts, out of 8000000 for 9000
+ 676558 words of font info for 249 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  72i,11n,79p,1262b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Kyler Martinez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -797,7 +797,7 @@ ts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Kyler Martinez/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kyler Martinez/AppData/Loca
 l/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kyler Martinez/App
 Data/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on music_database.pdf (11 pages, 567494 bytes).
+Output written on music_database.pdf (11 pages, 567548 bytes).
 PDF statistics:
  400 PDF objects out of 1000 (max. 8388607)
  61 named destinations out of 1000 (max. 500000)
