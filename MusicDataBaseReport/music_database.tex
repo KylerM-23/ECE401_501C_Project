@@ -418,16 +418,9 @@
 	
 	\textbf{Analysis of the bottlenecks.} Two steps account for 83\% of the total time. The global top listener query (48\%) must compute the listening time of every user in order to find the maximum, so its cost grows with the size of the entire listening history rather than a single user's. The top artists query (35\%) is the other large cost, as it must connect the user's listens to the artist table and group the results. The remaining steps together account for under 17\% of the time because they only touch the rows of the one user being summarized. JSON serialization is negligible at 0.05~ms, which shows that storing the wrapped in a semi-structured format adds essentially no overhead compared to the queries that produce it.
 
-	The global top listener is a notable inefficiency: it is the same for every user, yet it is recomputed each time a wrapped is generated. If it were computed once and temporarily stored until all wraps are complete, each wrapped would no longer pay the 366.2~ms cost. Removing that step is projected to reduce generation time from 761.5~ms to about 395~ms (Figure~\ref{wrapped_projection}), an improvement of 48\%. This is a projection from the measured step times rather than a separate measurement. The effect would also be larger than it appears for a single user, since the shared computation would be amortized across all 995 wraps. This is consistent with the observation in the literature that eliminating repeated work in queries is a primary way to improve the performance of an information system \cite{stavrovsky2025}.
+	The global top listener is a notable inefficiency: it is the same for every user, yet it is recomputed each time a wrapped is generated. Computing it once and reusing the result for all wraps would eliminate the repeated cost of the largest single step, and the saving would grow with the number of wraps generated. This is consistent with the observation in the literature that eliminating repeated work in queries is a primary way to improve the performance of an information system \cite{stavrovsky2025}. We have not implemented this optimization and leave it for future work.
 
-	\begin{figure}
-		\centering
-		\includegraphics[width=0.85\textwidth]{figures/wrapped_projection.png}
-		\caption{Measured and Projected Wrapped Generation Time (Global Top Listener Computed Once)}
-		\label{wrapped_projection}
-	\end{figure}
-
-	\textbf{Analysis of precomputation.} Reading a stored wrapped (0.054~ms) is roughly four orders of magnitude faster than generating one (761.5~ms), as shown in Figure~\ref{wrapped_read}. Even with the projected optimization, generation would remain thousands of times slower than reading. This confirms the design decision to compute the wrapped once at set-up and store the JSON string, since a user viewing the wrapped sees a near-instant response instead of a delay of three-quarters of a second or more. The tradeoff is that the stored wrapped becomes stale if the listening data changes, so it must be regenerated whenever an up-to-date summary is needed.
+	\textbf{Analysis of precomputation.} Reading a stored wrapped (0.054~ms) is roughly four orders of magnitude faster than generating one (761.5~ms), as shown in Figure~\ref{wrapped_read}. This confirms the design decision to compute the wrapped once at set-up and store the JSON string, since a user viewing the wrapped sees a near-instant response instead of a delay of three-quarters of a second or more. The tradeoff is that the stored wrapped becomes stale if the listening data changes, so it must be regenerated whenever an up-to-date summary is needed.
 
 	\begin{figure}
 		\centering
