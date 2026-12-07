@@ -350,7 +350,7 @@
 		\label{wrapped_json}
 	\end{figure}
 
-	The data flow is shown in Figure~\ref{wrapped_pipeline}. The wrapped is computed once at set-up rather than when the user views it, so viewing only requires reading the stored string from the \textit{User\_Wrapped} table and displaying it in the GUI. This moves the cost of the aggregations away from the user, who would otherwise wait for several queries over the full listening history on every view.
+	The data flow is shown in Figure~\ref{wrapped_pipeline}. The wrapped is computed once at set-up rather than when the user views it, so viewing only requires reading the stored string from the \textit{User\_Wrapped} table and displaying it in the GUI. This moves the cost of the aggregations away from the user, who would otherwise wait for several queries over the full listening history on every view. The GUI was generated using Tkinter and is visible in Figure~\ref{wrapped_gui} where a user's Wrapped is visible.
 
 	\begin{figure}
 		\centering
@@ -358,6 +358,14 @@
 		\caption{Wrapped Generation Pipeline}
 		\label{wrapped_pipeline}
 	\end{figure}
+	
+		\begin{figure}
+		\centering
+		\includegraphics[width=0.75\textwidth]{figures/wrapped_gui.png}
+		\caption{Wrapped GUI for User KylerM23}
+		\label{wrapped_gui}
+	\end{figure}
+	
 	
 	\section{Results \& Analysis}
 	\subsection{Database Design}
@@ -375,7 +383,7 @@
 	\label{sec:wrapped_results}
 	\textbf{Wrapped experiments.} To evaluate the wrapped computation, each of the six queries and the JSON serialization step was timed separately for a single user (User 23). User 23 is a hand-built team account, which makes the results reproducible. Execution times are averages over 50 runs with the first run discarded. The wrapped timings were collected in Python on a laptop with a 13th Gen Intel Core i7-13620H (2.40~GHz) and 16~GB of RAM, discarding the first run to avoid the effect of caching. The database contains 29,912 users, of which 995 have listening data created by our team and therefore a wrapped. We generated the wrapped for all 995 of these users to check that User 23 is representative. Two questions were evaluated: (1) which steps dominate the cost of generating a wrapped, and (2) how much time is saved by storing the result instead of generating it on every view.
 
-	\textbf{Results.} Table~\ref{wrapped_perf} and Figure~\ref{wrapped_breakdown} show the time spent in each step. Generating one complete wrapped took an average of 761.5~ms. Across all 995 users the average was 909~ms per wrapped, so User 23 is representative of a typical user. Reading a stored wrapped took 0.054~ms, shown in Figure~\ref{wrapped_read}.
+	\textbf{Results.} Table~\ref{wrapped_perf} and Figure~\ref{wrapped_breakdown} show the time spent in each step. Generating one complete wrapped took an average of 761.5~ms while reading the stored wrapped took 0.054~ms. Across all 995 users the average was 909~ms per wrapped, so User 23 is representative of a typical user.
 
 	{
 		\linespread{1.2}\selectfont
@@ -420,14 +428,7 @@
 
 	The global top listener is a notable inefficiency: it is the same for every user, yet it is recomputed each time a wrapped is generated. Computing it once and reusing the result for all wraps would eliminate the repeated cost of the largest single step, and the saving would grow with the number of wraps generated. This is consistent with the observation in the literature that eliminating repeated work in queries is a primary way to improve the performance of an information system \cite{stavrovsky2025}. We have not implemented this optimization and leave it for future work.
 
-	\textbf{Analysis of precomputation.} Reading a stored wrapped (0.054~ms) is roughly four orders of magnitude faster than generating one (761.5~ms), as shown in Figure~\ref{wrapped_read}. This confirms the design decision to compute the wrapped once at set-up and store the JSON string, since a user viewing the wrapped sees a near-instant response instead of a delay of three-quarters of a second or more. The tradeoff is that the stored wrapped becomes stale if the listening data changes, so it must be regenerated whenever an up-to-date summary is needed.
-
-	\begin{figure}
-		\centering
-		\includegraphics[width=0.6\textwidth]{figures/wrapped_generate_vs_read.png}
-		\caption{Time to Generate versus Read a Wrapped (Log Scale)}
-		\label{wrapped_read}
-	\end{figure}
+	\textbf{Analysis of precomputation.} Reading a stored wrapped (0.054~ms) is roughly four orders of magnitude faster than generating one (761.5~ms), as shown in Figure~\ref{wrapped_breakdown}. This confirms the design decision to compute the wrapped once at set-up and store the JSON string, since a user viewing the wrapped sees a near-instant response instead of a delay of three-quarters of a second or more. The tradeoff is that the stored wrapped becomes stale if the listening data changes, so it must be regenerated whenever an up-to-date summary is needed.
 
 	\textbf{Limitations.} The step-level breakdown comes from a single user, although the 909~ms average over all 995 users suggests the totals are representative. The 995 users are also far fewer than a commercial service has, and because the global top listener and top artists queries scale with the data, they would be expected to become even more dominant at larger sizes. Finally, the projected 395~ms has not been implemented and measured in the database.
 	
